@@ -6,22 +6,23 @@ f = input('> ')
 print("Would you like to print previews of the graphics? This will give you a better idea of what the messages look like, but it can make it harder to find specific codes. (Y/n)")
 p = input('> ')
 
-if p in 'nN':
+if p == 'n' or p == 'N':
     preview_graphics = False
 else:
     preview_graphics = True
 
-bit_list = (b'\x00', b'\x01', b'\x02', b'\x04', b'\x08', b'\x10', b'\x20', b'\x40')
+bit_list = (b'\x00', b'\x01', b'\x02', b'\x04', b'\x08', b'\x10', b'\x20', b'\x40', b'\x80')
 # These will be populated when the parts list is parsed. Default values are here for debugging purposes :)
 psigns = {
-    b'\x00':'N/A_0',#'odkhex',
-    b'\x01':'N/A_1',#'frnt160',
-    b'\x02':'N/A_2',#'side96',
-    b'\x04':'N/A_3',#'rear36',
-    b'\x08':'N/A_4',#'frnt120',
-    b'\x10':'N/A_5',#'rear48',
-    b'\x20':'N/A_6',#'frnt200',
-    b'\x40':'N/A_7'#'side112'
+    b'\x00':'N/A_0', # OC Transpo ODK
+    b'\x01':'N/A_1', # OC Transpo 16x160
+    b'\x02':'N/A_2', # OC Transpo 8x96
+    b'\x04':'N/A_3', # OC Transpo 16x36
+    b'\x08':'N/A_4', # OC Transpo 16x120
+    b'\x10':'N/A_5', # OC Transpo 16x48
+    b'\x20':'N/A_6', # OC Transpo 24x200
+    b'\x40':'N/A_7', # OC Transpo 14x112
+    b'\x80':'N/A_8'  # OC Transpo 8x64
     }
 psign_ind = {
     'N/A_0':0,
@@ -31,7 +32,8 @@ psign_ind = {
     'N/A_4':4,
     'N/A_5':5,
     'N/A_6':6,
-    'N/A_7':7
+    'N/A_7':7,
+    'N/A_8':8
     }
 
 control_chars = (
